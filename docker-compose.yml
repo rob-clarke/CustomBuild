@@ -28,6 +28,17 @@ services:
       - redis
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    develop:
+      watch:
+        - action: sync
+          path: web/templates
+          target: /app/web/templates
+          initial_sync: true
+        - action: sync
+          path: web/static
+          target: /app/web/static
+          initial_sync: true
+
 
   builder:
     build:
